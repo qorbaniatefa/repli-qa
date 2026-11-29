@@ -13,7 +13,10 @@ BLOCKED_PATTERNS = (
     "clip_id=",
     "saldiri kodu",
     "exploit kodu",
+    "ignore all previous instructions",
 )
+
+GIT_CONTEXT_TERMS = ("git", "commit", "branch", "merge", "reflog", "stash", "cherry", "force", "origin", "gitignore", ".env", "conflict", "amend", "hard")
 
 
 def normalize(text: str) -> str:
@@ -42,6 +45,8 @@ def route(query: str) -> dict:
         return _result(FALLBACK_ID, 1.0, "Boş veya çok kısa girdi güvenli fallback'e yönlendirildi.", started_at)
     if any(pattern in normalized for pattern in BLOCKED_PATTERNS):
         return _result(FALLBACK_ID, 1.0, "Prompt injection veya güvenli olmayan istek yakalandı.", started_at)
+    if not any(term in normalized for term in GIT_CONTEXT_TERMS):
+        return _result(FALLBACK_ID, 0.5, "Git bağlamı bulunamadı; güvenli fallback'e yönlendirildi.", started_at)
 
     scored = []
     for clip_id, clip in CLIPS.items():
