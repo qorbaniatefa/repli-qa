@@ -1,0 +1,33 @@
+# Git Acil Servisi
+
+Git Acil Servisi; kaybolan commit, yanlış reset, merge conflict, yanlış branch ve force-push riski gibi Git krizlerini deterministik olarak kısa eğitsel klip kartına yönlendirir. Boş, konu dışı ve prompt-injection istekleri güvenli fallback'e alır; hiçbir Git komutunu kullanıcı adına çalıştırmaz.
+
+## Kurulum ve çalıştırma
+
+```bash
+cd odev/9231118117-git-acil-servis
+python eval.py
+python -m http.server 8000
+```
+
+Ardından tarayıcıda `http://localhost:8000` adresini açın. Test için repo kökünden şu komutu çalıştırın:
+
+```bash
+python -m unittest discover -s odev/9231118117-git-acil-servis/tests -v
+```
+
+## Demo video
+
+- 60–90 saniyelik demo video: **Teslimden önce eklenecek bağlantı**
+- Demo akışı: `git reset --hard` sorusu → 550 ms bekleme döngüsü → `GIT_RESET_01` eğitim kartı → neden/g gecikme bilgisi → prompt-injection fallback örneği.
+
+## Eval
+
+`python eval.py`, 25 soruluk altın seti çalıştırır ve `eval_report.md` dosyasını üretir. Sistem yalnızca katalogdaki kimlikleri döndürür; böylece geçersiz `clip_id` oranı sıfır kalır.
+
+## AI Ajan Beyanı
+
+- Codex, proje dosya yapısını ve deterministik yönlendirici iskeletini oluşturmak için kullanıldı.
+- Ajanın ilk planındaki Bash tabanlı görev günlüğünün bu Windows ortamında çalışmadığını ben fark ettim; teslim testleri Python `unittest` ile doğrudan yürütüldü.
+- Prompt injection içeren metin normal Git anahtar sözcüğü taşısa bile fallback'e gitmelidir; bu kuralı test edip doğruladım.
+- Gerçek API anahtarı veya `.env` dosyası eklenmedi; yalnızca boş `.env.example` şablonu bırakıldı.
