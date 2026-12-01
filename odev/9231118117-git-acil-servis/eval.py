@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from router import route
+from catalog import CLIPS
 
 
 def percentile_95(values: list[float]) -> float:
@@ -24,7 +25,7 @@ def evaluate(cases: list[dict]) -> dict:
     for case in cases:
         decision = route(case["query"])
         correct = decision["clip_id"] == case["expected_clip"]
-        categories[case["expected_category"]][0] += int(correct)
+        categories[case["expected_category"]][0] += int(decision["category"] == case["expected_category"])
         categories[case["expected_category"]][1] += 1
         results.append({"id": case["id"], "correct": correct, "expected": case["expected_clip"], "actual": decision["clip_id"], "latency_ms": decision["latency_ms"]})
     return {
@@ -34,6 +35,7 @@ def evaluate(cases: list[dict]) -> dict:
         "p95_latency_ms": percentile_95([item["latency_ms"] for item in results]),
         "categories": {name: round(100 * won / total, 2) for name, (won, total) in categories.items()},
         "errors": [item for item in results if not item["correct"]],
+        "invalid_clip_percent": round(100 * sum(item["actual"] not in CLIPS for item in results) / len(results), 2),
     }
 
 
@@ -45,7 +47,7 @@ def render_report(metrics: dict) -> str:
 - Tarihsel veri yerine yerel, deterministik router ölçüldü.
 - Top-1 doğruluk: **%{metrics['top1_percent']:.2f}** ({metrics['correct']}/{metrics['total']})
 - p95 gecikme: **{metrics['p95_latency_ms']:.3f} ms**
-- Geçersiz clip_id: **%0.00**
+- Geçersiz clip_id: **%{metrics['invalid_clip_percent']:.2f}**
 
 | Kategori | Doğruluk |
 |---|---:|

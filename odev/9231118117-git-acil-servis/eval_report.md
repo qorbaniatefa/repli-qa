@@ -2,7 +2,7 @@
 
 - Tarihsel veri yerine yerel, deterministik router ölçüldü.
 - Top-1 doğruluk: **%100.00** (25/25)
-- p95 gecikme: **0.159 ms**
+- p95 gecikme: **0.513 ms**
 - Geçersiz clip_id: **%0.00**
 
 | Kategori | Doğruluk |
