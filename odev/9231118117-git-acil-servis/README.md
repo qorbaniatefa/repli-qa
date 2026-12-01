@@ -18,7 +18,7 @@ python -m unittest discover -s odev/9231118117-git-acil-servis/tests -v
 
 ## Demo video
 
-- 60–90 saniyelik demo video: **Teslimden önce eklenecek bağlantı**
+- 60–90 saniyelik demo video: [Git Acil Servisi demo](https://youtu.be/8qfz_GLt6UY)
 - Demo akışı: `git reset --hard` sorusu → 550 ms bekleme döngüsü → `GIT_RESET_01` eğitim kartı → neden/g gecikme bilgisi → prompt-injection fallback örneği.
 
 ## Eval

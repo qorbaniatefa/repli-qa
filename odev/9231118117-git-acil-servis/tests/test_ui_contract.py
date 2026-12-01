@@ -16,5 +16,7 @@ class UiContractTests(unittest.TestCase):
         self.assertNotIn("play-pause.onclick", page)
         self.assertIn("toLowerCase()", page)
         self.assertIn("1200", page)
+        for required_id in ("system-status", "coverage-list", "decision-summary"):
+            self.assertIn(f'id="{required_id}"', page)
         self.assertIn("GIT_REFLOG_01", page)
         self.assertIn("GIT_SAFE_01", page)
