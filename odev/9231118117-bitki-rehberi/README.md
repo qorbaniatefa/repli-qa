@@ -7,7 +7,11 @@ python -m unittest tests/test_router.py -v
 python src/evaluate.py
 ```
 
-Tarayıcıda `http://localhost:8000/odev/9231118117-bitki-rehberi/src/` açılır. Bu kök sunum yolu, uygulamanın `../catalog.json` kataloğunu yüklemesini sağlar. Demo video linki teslimden önce eklenecek.
+Tarayıcıda `http://localhost:8000/odev/9231118117-bitki-rehberi/src/` açılır. Bu kök sunum yolu, uygulamanın `../catalog.json` kataloğunu yüklemesini sağlar.
+
+## Canlı bağlantılar
+- Canlı uygulama: https://bitki-rehberi-9231118117.vercel.app
+- Demo video: https://youtu.be/5RDY2SzOuLA
 
 ## Vercel yayını
 Vercel projesinde **Root Directory** olarak `odev/9231118117-bitki-rehberi` seçilir. `OPENROUTER_API_KEY` ve `OPENROUTER_MODEL` yalnızca Vercel Environment Variables alanına eklenir; `.env` dosyası commit edilmez.
